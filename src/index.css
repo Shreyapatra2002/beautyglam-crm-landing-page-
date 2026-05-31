@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Jost:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Luxury Gold and Warm Earth/Charcoal Colors */
+  --color-gold-50: #FBF8F3;
+  --color-gold-100: #E8D5B0;
+  --color-gold-200: #dfc89d;
+  --color-gold-300: #C9A96E; /* Primary Elegant Gold */
+  --color-gold-400: #b8955a;
+  --color-gold-500: #9A7340; /* Darker Brand Gold */
+  --color-gold-600: #835f32;
+  --color-gold-700: #6d4c26;
+  --color-gold-800: #513619;
+  --color-gold-900: #38240f;
+  --color-gold-950: #1b1005;
+
+  --color-dark-50: #f5f4f3;
+  --color-dark-100: #e8e6e3;
+  --color-dark-200: #cdc9c4;
+  --color-dark-300: #8A8178; /* Muted Warm Gray */
+  --color-dark-400: #645c55;
+  --color-dark-500: #423c37;
+  --color-dark-600: #2c2825;
+  --color-dark-700: #232019; /* Secondary Dark */
+  --color-dark-800: #1A1714; /* Card Backgrounds */
+  --color-dark-900: #100E0C; /* High-end Charcoal Body */
+  --color-dark-950: #080605; /* Pure Pitch-dark contrast */
+}
+
+/* Base resets & styles */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-dark-900);
+  color: var(--color-gold-50);
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  cursor: none; /* Hide standard cursor for the custom cursor overlay */
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-700);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-300);
+}
+
+/* Custom Cursor Overlay styles */
+.cur-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-gold-300);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99998;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-gold-300);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  opacity: 0.7;
+}
+
+.cur-ring.on {
+  width: 58px;
+  height: 58px;
+  border-color: var(--color-gold-100);
+  background-color: rgba(201, 169, 110, 0.05);
+  opacity: 1;
+}
+
+/* Beautiful dynamic grid background */
+.gold-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(201, 169, 110, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 169, 110, 0.03) 1px, transparent 1px);
+}
+
+/* Glassmorphism utility */
+.gold-glass {
+  background: rgba(26, 23, 20, 0.75);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(201, 169, 110, 0.1);
+}
+
+/* Infinite marquee scrolling keyframes */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D tilt effects */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Radial Golden Halos */
+.halo-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
